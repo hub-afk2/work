@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI OMEGA | Cinematic Experience</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap');
+
+        :root {
+            --accent: #00f2fe;
+            --purple: #bc13fe;
+            --bg: #030308;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- КРУТОЙ КУРСОР --- */
+        #cursor-glow {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%);
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: 0.1s linear;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-family: 'Syncopate';
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent);
+        }
+
+        /* --- HERO --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2rem, 10vw, 7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            font-family: 'Syncopate';
+            font-size: 0.6rem;
+            color: var(--accent);
+            letter-spacing: 4px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* --- CONTENT SECTION --- */
+        section {
+            padding: 100px 8%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Syncopate';
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .section-header .line {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* --- TOPIC GRID --- */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .topic-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .image-box {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 1s ease;
+            opacity: 0.7;
+        }
+
+        .topic-card:hover .image-box img {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .topic-card h3 {
+            font-family: 'Syncopate';
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .topic-card p {
+            color: #aaa;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* --- REVEAL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 80px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            opacity: 0.4;
+            font-size: 0.8rem;
+        }
+
+        /* МОБИЛЬНАЯ АДАПТАЦИЯ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor-glow"></div>
+
+    <nav>
+        <div class="logo" style="font-family: 'Syncopate'; font-weight: 700;">NEURAL.CORE</div>
+        <div class="nav-links">
+            <a href="#vision">VISION</a>
+            <a href="#modules">MODULES</a>
+            <a href="#future">FUTURE</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="hero-title">INTELLIGENCE<br>REBORN</h1>
+        <p style="color: #666; font-family: 'Syncopate'; letter-spacing: 5px;">Evolution v.4.0.26</p>
+        <div class="scroll-hint">SCROLL TO EXPLORE</div>
+    </header>
+
+    <section id="vision">
+        <div class="section-header reveal">
+            <h2>THE VISION</h2>
+            <div class="line"></div>
+        </div>
+        <div class="topic-grid">
+            <div class="topic-card reveal">
+                <div class="image-box">
+                    <img src="  "
+                        alt="Cyber">
+                </div>
+                <h3>Silicon Evolution</h3>
+                <p>We are no longer just building tools; we are birthing an electronic mind. This transition marks the
+                    end of biological isolation and the start of the digital synergy era.</p>
+            </div>
+            <div class="topic-card reveal">
+                <div class="image-box">
+                    <img src="./img/ai_brain_02.png"
+                        alt="Robotics">
+                </div>
+                <h3>Synthetic Society</h3>
+                <p>The global economy is shifting towards a zero-scarcity model. AI manages logistics, production, and
+                    distribution, allowing humans to focus purely on creativity and science.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="modules" style="background: rgba(188, 19, 254, 0.02);">
+        <div class="section-header reveal">
+            <h2>CORE THEMES</h2>
+            <div class="line"></div>
+        </div>
+        <div class="topic-grid">
+            <div class="topic-card reveal">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800"
+                        alt="Data">
+                </div>
+                <h3>Dyson Era</h3>
+                <p>To power the next level of intelligence, we will need the energy of entire stars. Exploring the
+                    future of Dyson Swarms and Kardashev Type II Civilization.</p>
+            </div>
+            <div class="topic-card reveal">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800"
+                        alt="Secure">
+                </div>
+                <h3>Alignment Protocol</h3>
+                <p>Defining the moral compass of Superintelligence. How to ensure that a machine with the power of a god
+                    maintains the heart of a human.</p>
+            </div>
+            <div class="topic-card reveal">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800"
+                        alt="Neuralink">
+                </div>
+                <h3>Memory Link</h3>
+                <p>Transhumanism is the final bridge. Direct connection between our consciousness and the global AI
+                    cloud. Instant learning and digital immortality.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>// DATA STREAM TERMINATED // 2026 // PROJECT OMEGA //</p>
+    </footer>
+
+    <script>
+        // СВЕЧЕНИЕ КУРСОРA
+        const glow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ
+        const reveal = () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', reveal);
+        window.onload = reveal;
+
+        // ЭФФЕКТ НАКЛОНА КАРТОЧЕК (3D)
+        const cards = document.querySelectorAll('.topic-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (centerY - y) / 15;
+                const rotateY = (x - centerX) / 15;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
+            });
+        });
+    </script>
+</body>
+
+</html>
